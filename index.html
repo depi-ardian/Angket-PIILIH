@@ -203,10 +203,11 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 30px}
   <section id="v-dashboard" class="view">
     <div id="demo-banner" class="banner" style="display:none">Mode pratinjau: dashboard ini menampilkan <b>data contoh hasil simulasi</b>, bukan data penelitian. Setelah dipasang di Google Apps Script, data diambil langsung dari Google Sheet.</div>
     <div class="dhead">
-      <div><h1>Dashboard dampak pengiring</h1><p class="sub" style="margin:0" id="d-updated">Memuat data…</p></div>
+      <div><h1>Dashboard dampak pengiring</h1><p class="sub" style="margin:0;display:none" id="d-updated">Memuat data…</p></div>
       <div class="filters">
         <select id="f-sekolah" onchange="renderDash()"><option value="">Semua sekolah</option></select>
         <select id="f-kelas" onchange="renderDash()"><option value="">Semua kelas</option></select>
+        <button class="btn ghost" id="btn-info" onclick="toggleInfo()">Tampilkan info responden</button>
         <button class="btn ghost" onclick="loadDash()">Muat ulang</button>
       </div>
     </div>
@@ -662,6 +663,7 @@ function loadDash(){
       .catch(function(e){ el('d-body').innerHTML='<div class="card empty">Data gagal dimuat: '+esc(e.message||e)+'</div>'; });
   } else { el('demo-banner').style.display=''; dashRows=demoRows(); fillFilters(); renderDash(); }
 }
+function toggleInfo(){ var p=el('d-updated'), on=p.style.display==='none'; p.style.display=on?'':'none'; el('btn-info').textContent=on?'Sembunyikan info responden':'Tampilkan info responden'; }
 function fillFilters(){
   [['f-sekolah','sekolah','Semua sekolah'],['f-kelas','kelas','Semua kelas']].forEach(function(f){
     var s=el(f[0]), cur=s.value, u={};
